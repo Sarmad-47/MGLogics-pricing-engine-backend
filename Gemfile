@@ -23,6 +23,10 @@ gem "jbuilder"
 # To allow cors
 gem "rack-cors"
 
+# Sidekiq for background running jobs
+gem "sidekiq"
+
+
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]

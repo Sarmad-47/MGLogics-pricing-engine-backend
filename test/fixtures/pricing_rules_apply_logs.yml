@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  applied_at: 2026-01-25 22:06:34
+  affected_products_count: 1
+
+two:
+  applied_at: 2026-01-25 22:06:34
+  affected_products_count: 1

@@ -10,9 +10,27 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_24_194648) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_25_170634) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "pricing_rules", force: :cascade do |t|
+    t.jsonb "action", default: {}, null: false
+    t.jsonb "condition", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.boolean "enabled", default: true, null: false
+    t.integer "priority", null: false
+    t.datetime "updated_at", null: false
+    t.index ["enabled"], name: "index_pricing_rules_on_enabled"
+    t.index ["priority"], name: "index_pricing_rules_on_priority"
+  end
+
+  create_table "pricing_rules_apply_logs", force: :cascade do |t|
+    t.integer "affected_products_count", default: 0, null: false
+    t.datetime "applied_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "products", force: :cascade do |t|
     t.decimal "base_price", precision: 12, scale: 2, default: "0.0", null: false
